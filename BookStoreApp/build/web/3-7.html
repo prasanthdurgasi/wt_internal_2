@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Name/Phone Lookup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .found {
+      color: green;
+    }
+
+    .not-found {
+      color: red;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Phone Number / Name Lookup</h2>
+
+  <input type="text" id="inputBox" placeholder="Enter phone number or name">
+  <button onclick="lookup()">Search</button>
+
+  <div id="result"></div>
+
+  <script>
+    // Sample data: phone number to name
+    const phoneBook = {
+      "+918520812184": "ajay",
+      "+918888888888": "rahul",
+      "+447777777777": "ambrish",
+      "+14145556666": "nithin",
+      "+917123456789": "raviteja",
+      "+445555555555": "prasanth",
+      "+918179932769": "jashwanth"
+    };
+
+    // Create reverse mapping: name to number
+    const nameToNumber = {};
+    for (let number in phoneBook) {
+      nameToNumber[phoneBook[number].toLowerCase()] = number;
+    }
+
+    function lookup() {
+      const inputField = document.getElementById("inputBox");
+      let input = inputField.value.trim();
+      const resultDiv = document.getElementById("result");
+
+      // Replace '00' with '+' at the beginning
+      if (input.startsWith("00")) {
+        input = '+' + input.slice(2);
+        inputField.value = input; // update input field
+      }
+
+      let found = false;
+
+      // Check if input is a phone number
+      if (input.startsWith("+")) {
+        if (phoneBook[input]) {
+          resultDiv.textContent = "Name: " + phoneBook[input];
+          resultDiv.className = "found";
+          found = true;
+        }
+      } else {
+        // Otherwise treat input as name (case insensitive)
+        const name = input.toLowerCase();
+        if (nameToNumber[name]) {
+          resultDiv.textContent = "Phone Number: " + nameToNumber[name];
+          resultDiv.className = "found";
+          found = true;
+        }
+      }
+
+      // If not found
+      if (!found) {
+        resultDiv.textContent = "No match found";
+        resultDiv.className = "not-found";
+      }
+    }
+  </script>
+
+</body>
+</html>

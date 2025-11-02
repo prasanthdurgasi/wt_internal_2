@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Entrance Test Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      font-size: 16px;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Candidate Registration</h2>
+
+  <form id="registrationForm" onsubmit="return validateForm()">
+    <!-- Name -->
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required>
+    <div id="nameError" class="error"></div>
+
+    <!-- Age -->
+    <label for="age">Age:</label>
+    <input type="number" id="age" name="age" min="0" required>
+
+    <!-- Qualifying Exam -->
+    <label for="exam">Qualifying Examination:</label>
+    <select id="exam" name="exam" onchange="updateStream()" required>
+      <option value="">-- Select Exam --</option>
+      <option value="diploma">Diploma</option>
+      <option value="10+2">10+2</option>
+    </select>
+
+    <!-- Stream -->
+    <label for="stream">Stream:</label>
+    <select id="stream" name="stream" required>
+      <option value="">-- Select Stream --</option>
+    </select>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    function updateStream() {
+      const exam = document.getElementById("exam").value;
+      const streamSelect = document.getElementById("stream");
+
+      // Clear existing options
+      streamSelect.innerHTML = '<option value="">-- Select Stream --</option>';
+
+      let options = [];
+
+      if (exam === "diploma") {
+        options = ["Electrical", "Mechanical", "Civil"];
+      } else if (exam === "10+2") {
+        options = ["MPC", "BPC"];
+      }
+
+      options.forEach(function(stream) {
+        const option = document.createElement("option");
+        option.value = stream;
+        option.text = stream;
+        streamSelect.appendChild(option);
+      });
+    }
+
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const nameError = document.getElementById("nameError");
+
+      // Regex: Only letters and spaces
+      const nameRegex = /^[A-Za-z\s]+$/;
+
+      if (!nameRegex.test(name)) {
+        nameError.textContent = "Name can contain only letters and spaces.";
+        return false;
+      } else {
+        nameError.textContent = "";
+      }
+
+      // If all validations pass
+      alert("Registration successful!");
+      return true;
+    }
+  </script>
+
+</body>
+</html>

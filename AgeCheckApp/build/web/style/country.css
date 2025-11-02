@@ -1,0 +1,39 @@
+body {
+  background: #eef2f7;
+  font-family: Tahoma, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+  text-align: center;
+}
+h2 { color: #444; margin-bottom: 15px; }
+select {
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1px solid #aaa;
+  width: 200px;
+}
+#capital {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #00796b;
+}
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 17 Sep, 2025, 6:06:02 AM
+    Author     : prasa
+*/
+

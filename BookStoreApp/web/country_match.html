@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Match Countries with Capitals</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #111a2b;
+      --text: #e7eefc;
+      --muted: #8ea2c7;
+      --accent: #3b82f6;
+      --ok: #16a34a;   /* green */
+      --bad: #dc2626;  /* red   */
+      --border: #24324a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(1200px 800px at 70% -200px, #1a2b4a 0%, transparent 60%), var(--bg);
+      color: var(--text);
+      font: 15px/1.35 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      padding: 24px;
+    }
+
+    .card {
+      width: min(720px, 92vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0)) , var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 22px 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    .title {
+      margin: 0 0 6px;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+
+    .sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 14px 16px;
+      align-items: center;
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+    }
+
+    .country {
+      padding: 10px 12px;
+      background: #0c1526;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: color .25s ease, background .25s ease, border-color .25s ease, transform .08s ease;
+      will-change: color, background, border-color;
+    }
+
+    /* Base label styling */
+    .country__label {
+      font-weight: 600;
+      letter-spacing: .25px;
+    }
+
+    /* Select styling */
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0b1424;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                        linear-gradient(135deg, var(--muted) 50%, transparent 50%),
+                        linear-gradient(to right, transparent, transparent);
+      background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%, 0 0;
+      background-size: 6px 6px, 6px 6px, 100% 100%;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(59,130,246,.15);
+    }
+
+    /* Feedback colors applied to the COUNTRY (left cell) via CSS classes */
+    .country.correct {
+      border-color: color-mix(in oklab, var(--ok) 50%, var(--border));
+      background: color-mix(in oklab, var(--ok) 16%, #0c1526);
+      color: color-mix(in oklab, white 18%, var(--text));
+    }
+
+    .country.incorrect {
+      border-color: color-mix(in oklab, var(--bad) 50%, var(--border));
+      background: color-mix(in oklab, var(--bad) 16%, #0c1526);
+      color: color-mix(in oklab, white 18%, var(--text));
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #0b1424;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform .06s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(59,130,246,.12); }
+    .btn:active { transform: translateY(1px); }
+
+    .hint {
+      opacity: .9;
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <h1 id="title" class="title">Match Countries with their Capitals</h1>
+    <p class="sub">Choose an answer for each country. As soon as all three are chosen, the country names will turn <strong>green</strong> if correct or <strong>red</strong> if incorrect.</p>
+
+    <section id="quiz" class="grid">
+      <!-- Row 1 -->
+      <div class="country" data-country="USA" data-answer="Washington">
+        <span class="country__label">USA</span>
+      </div>
+      <label>
+        <span class="sr-only">Select capital for USA</span>
+        <select class="cap-select" aria-label="Capital for USA">
+          <option>Select Answer</option>
+          <option>New Delhi</option>
+          <option>Washington</option>
+          <option>London</option>
+        </select>
+      </label>
+
+      <!-- Row 2 -->
+      <div class="country" data-country="UK" data-answer="London">
+        <span class="country__label">UK</span>
+      </div>
+      <label>
+        <span class="sr-only">Select capital for UK</span>
+        <select class="cap-select" aria-label="Capital for UK">
+          <option>Select Answer</option>
+          <option>New Delhi</option>
+          <option>Washington</option>
+          <option>London</option>
+        </select>
+      </label>
+
+      <!-- Row 3 -->
+      <div class="country" data-country="INDIA" data-answer="New Delhi">
+        <span class="country__label">INDIA</span>
+      </div>
+      <label>
+        <span class="sr-only">Select capital for INDIA</span>
+        <select class="cap-select" aria-label="Capital for INDIA">
+          <option>Select Answer</option>
+          <option>New Delhi</option>
+          <option>Washington</option>
+          <option>London</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="footer">
+      <div id="status" aria-live="polite" class="hint">Pick answers for all three countries to see results.</div>
+      <button type="button" id="resetBtn" class="btn" aria-label="Reset selections">Reset</button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const selects = Array.from(document.querySelectorAll('.cap-select'));
+      const countries = Array.from(document.querySelectorAll('.country'));
+      const statusEl = document.getElementById('status');
+      const resetBtn = document.getElementById('resetBtn');
+
+      function allChosen() {
+        return selects.every(sel => sel.value !== 'Select Answer');
+      }
+
+      function evaluate() {
+        countries.forEach((c, i) => {
+          c.classList.remove('correct', 'incorrect');
+          const chosen = selects[i].value;
+          const answer = c.dataset.answer;
+          if (chosen === answer) c.classList.add('correct');
+          else c.classList.add('incorrect');
+        });
+        statusEl.textContent = 'Checked! Green = correct, Red = incorrect.';
+      }
+
+      function maybeEvaluate() {
+        // Only evaluate after all three answers are chosen
+        if (allChosen()) evaluate();
+        else {
+          // Clean previous coloring while not complete
+          countries.forEach(c => c.classList.remove('correct', 'incorrect'));
+          statusEl.textContent = 'Pick answers for all three countries to see results.';
+        }
+      }
+
+      selects.forEach(sel => sel.addEventListener('change', maybeEvaluate));
+
+      resetBtn.addEventListener('click', () => {
+        selects.forEach(sel => sel.selectedIndex = 0);
+        countries.forEach(c => c.classList.remove('correct', 'incorrect'));
+        statusEl.textContent = 'Pick answers for all three countries to see results.';
+      });
+    })();
+  </script>
+</body>
+</html>

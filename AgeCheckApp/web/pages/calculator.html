@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Styled Calculator</title>
+  <link rel="stylesheet" href="../style/calculator.css">
+</head>
+<body>
+  <div class="calc-box">
+    <h2>Simple Calculator</h2>
+    <div>
+      <input type="text" id="val1" placeholder="Value 1">
+      <select id="op">
+        <option>+</option>
+        <option>-</option>
+        <option>*</option>
+        <option>/</option>
+      </select>
+      <input type="text" id="val2" placeholder="Value 2">
+    </div>
+    <button onclick="calculate()">Calculate</button>
+    <div id="res"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      let v1 = document.getElementById("val1").value.trim();
+      let v2 = document.getElementById("val2").value.trim();
+      let op = document.getElementById("op").value;
+      let resBox = document.getElementById("res");
+
+      const numPattern = /^-?\d+(\.\d+)?$/;
+      if (!numPattern.test(v1) || !numPattern.test(v2)) {
+        resBox.textContent = "Invalid input!";
+        resBox.className = "error";
+        return;
+      }
+
+      let a = parseFloat(v1), b = parseFloat(v2), r = 0;
+      switch(op) {
+        case "+": r = a + b; break;
+        case "-": r = a - b; break;
+        case "*": r = a * b; break;
+        case "/": r = (b !== 0) ? (a / b) : "Error: Divide by 0"; break;
+      }
+      resBox.textContent = "Result: " + r;
+      resBox.className = "success";
+    }
+  </script>
+</body>
+</html>

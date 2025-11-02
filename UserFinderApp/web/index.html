@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Finder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 300px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+      color: #222;
+    }
+    input, button {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      background: #333;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #555;
+    }
+    #result {
+      margin-top: 15px;
+      text-align: left;
+      font-size: 14px;
+      color: #333;
+    }
+    .error {
+      color: #d00;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>User Finder</h2>
+    <input type="number" id="userId" placeholder="Enter User ID (1–10)" />
+    <button onclick="fetchUser()">Get Details</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function fetchUser() {
+      const id = document.getElementById("userId").value;
+      const resultDiv = document.getElementById("result");
+
+      if (!id) {
+        resultDiv.innerHTML = "<p class='error'>Please enter a User ID.</p>";
+        return;
+      }
+
+      resultDiv.innerHTML = "Loading...";
+
+      fetch(`getUser?id=${id}`)
+        .then(res => res.text())
+        .then(data => {
+          resultDiv.innerHTML = data;
+        })
+        .catch(() => {
+          resultDiv.innerHTML = `<p class='error'>Error fetching user details.</p>`;
+        });
+    }
+  </script>
+</body>
+</html>

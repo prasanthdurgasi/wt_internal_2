@@ -1,0 +1,26 @@
+<people>
+    <person>
+        <name>jaswanth</name>
+        <mobile>9354376896</mobile>
+        <age>22</age>
+        <place>Hyderabad</place>
+    </person>
+    <person>
+        <name>yashwanth</name>
+        <mobile>8008066384</mobile>
+        <age>23</age>
+        <place>Delhi</place>
+    </person>
+    <person>
+        <name>Vivek</name>
+        <mobile>9449449449</mobile>
+        <age>22</age>
+        <place>Chennai</place>
+    </person>
+    <person>
+        <name>khadhar</name>
+        <mobile>9995462499</mobile>
+        <age>21</age>
+        <place>Mumbai</place>
+    </person>
+</people>

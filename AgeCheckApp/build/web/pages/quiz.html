@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="../style/quiz.css">
+</head>
+<body>
+  <div class="quiz-container">
+    <h2>Take the Quiz</h2>
+    <div id="quiz"></div>
+    <button onclick="showScore()">OK</button>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "Capital of India?", opts: ["a) Mumbai","b) Delhi","c) Kolkata","d) Chennai"], ans: "b" },
+      { q: "HTML stands for?", opts: ["a) Hyper Text Markup Language","b) High Tech Machine Language","c) Home Tool Markup Language","d) Hyperlink Test Mode"], ans: "a" },
+      { q: "Which is a programming language?", opts: ["a) Mango","b) Python","c) Tiger","d) Rose"], ans: "b" },
+      { q: "Sun rises in the?", opts: ["a) West","b) North","c) East","d) South"], ans: "c" },
+      { q: "5 + 3 = ?", opts: ["a) 6","b) 7","c) 8","d) 9"], ans: "c" }
+    ];
+
+    let chosen = [], score = 0;
+    while (chosen.length < 3) {
+      let idx = Math.floor(Math.random() * questions.length);
+      if (!chosen.includes(questions[idx])) chosen.push(questions[idx]);
+    }
+
+    const quizDiv = document.getElementById("quiz");
+    chosen.forEach((item, i) => {
+      let div = document.createElement("div");
+      div.className = "question";
+      div.id = "q" + i;
+      div.innerHTML = `<p>${item.q}</p>` +
+        item.opts.map(opt => {
+          let v = opt.charAt(0);
+          return `<label><input type="radio" name="q${i}" value="${v}" onclick="checkAnswer(${i},'${v}')"> ${opt}</label>`;
+        }).join("");
+      quizDiv.appendChild(div);
+    });
+
+    function checkAnswer(i, val) {
+      let correct = chosen[i].ans;
+      let div = document.getElementById("q" + i);
+      if (val === correct) {
+        div.classList.add("correct");
+        score++;
+      } else {
+        div.classList.add("incorrect");
+      }
+    }
+    function showScore() {
+      alert("Your Score: " + score + " / 3");
+    }
+  </script>
+</body>
+</html>

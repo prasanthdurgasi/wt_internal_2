@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number to Words</title>
+  <link rel="stylesheet" href="../style/number.css">
+  <script>
+    function numberToWords(num) {
+      const ones = ["zero","one","two","three","four","five","six","seven","eight","nine",
+                    "ten","eleven","twelve","thirteen","fourteen","fifteen",
+                    "sixteen","seventeen","eighteen","nineteen"];
+      const tens = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+
+      if (num < 20) {
+        return ones[num];
+      } else if (num < 100) {
+        return tens[Math.floor(num/10)] + (num%10 !== 0 ? "-" + ones[num%10] : "");
+      } else if (num < 1000) {
+        let word = ones[Math.floor(num/100)] + " hundred";
+        if (num % 100 !== 0) {
+          word += " and " + numberToWords(num % 100);
+        }
+        return word;
+      }
+      return "";
+    }
+
+    function convertNumber() {
+      let input = document.getElementById("numberInput").value.trim();
+      let output = document.getElementById("result");
+      
+      if (input === "" || isNaN(input)) {
+        output.value = "not a number";
+        return;
+      }
+
+      let num = parseInt(input, 10);
+
+      if (num < 0 || num > 999) {
+        output.value = "out of range";
+        return;
+      }
+
+      output.value = numberToWords(num);
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h2>Number to Words Converter</h2>
+    <label for="numberInput">Enter number (0–999):</label><br>
+    <input type="text" id="numberInput" placeholder="Enter a number"><br>
+    <button onclick="convertNumber()">Convert</button>
+    <br><br>
+    <label for="result">Result:</label>
+    <input type="text" id="result" readonly>
+  </div>
+</body>
+</html>

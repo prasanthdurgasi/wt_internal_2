@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <link rel="stylesheet" href="styles/style3.css">
+    <script>
+        function validatePayment(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("cardName").value.trim();
+            let cardNumber = document.getElementById("cardNumber").value.trim();
+            let expiry = document.getElementById("expiryDate").value.trim();
+            let cvv = document.getElementById("cvv").value.trim();
+
+            let nameRegex = /^[A-Za-z\s]{3,}$/;
+            let cardRegex = /^[0-9]{16}$/;
+            let expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+            let cvvRegex = /^[0-9]{3}$/;
+
+            if (!nameRegex.test(name)) {
+                alert("Enter a valid cardholder name.");
+                return false;
+            }
+            if (!cardRegex.test(cardNumber)) {
+                alert("Enter a valid 16-digit card number.");
+                return false;
+            }
+            if (!expiryRegex.test(expiry)) {
+                alert("Enter a valid expiry date in MM/YY format.");
+                return false;
+            }
+            if (!cvvRegex.test(cvv)) {
+                alert("Enter a valid 3-digit CVV.");
+                return false;
+            }
+
+            alert("Payment Successful!");
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h1>Credit Card Payment</h1>
+    <form onsubmit="return validatePayment(event)">
+        Cardholder Name: <input type="text" id="cardName" required><br>
+        Card Number: <input type="text" id="cardNumber" required><br>
+        Expiry Date: <input type="text" id="expiryDate" placeholder="MM/YY" required><br>
+        CVV: <input type="password" id="cvv" required><br>
+        <input type="submit" value="Pay Now" class="btn">
+    </form>
+    <a href="Home.html" class="back-btn">Back to Home</a>
+</body>
+</html>

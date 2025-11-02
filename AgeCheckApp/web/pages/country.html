@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Country & Capital</title>
+  <link rel="stylesheet" href="../style/country.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Select a Country</h2>
+    <select id="country" onchange="showCapital()">
+      <option value="">--Choose--</option>
+      <option value="India">India</option>
+      <option value="France">France</option>
+      <option value="Japan">Japan</option>
+      <option value="Brazil">Brazil</option>
+      <option value="Canada">Canada</option>
+    </select>
+    <div id="capital"></div>
+  </div>
+
+  <script>
+    const capitals = {
+      India: "New Delhi",
+      France: "Paris",
+      Japan: "Tokyo",
+      Brazil: "Brasília",
+      Canada: "Ottawa"
+    };
+    function showCapital() {
+      let val = document.getElementById("country").value;
+      document.getElementById("capital").textContent = 
+        val ? "Capital: " + capitals[val] : "";
+    }
+  </script>
+</body>
+</html>

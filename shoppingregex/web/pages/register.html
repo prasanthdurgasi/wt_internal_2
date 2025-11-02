@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+    <link rel="stylesheet" href="styles/style2.css">
+    <script>
+        function validateRegistration(event) {
+            event.preventDefault(); // Stop form from submitting
+
+            let name = document.getElementById("fullname").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let mobile = document.getElementById("mobile").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+
+            let nameRegex = /^[A-Za-z\s]{3,}$/;
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let mobileRegex = /^[0-9]{10}$/;
+            let passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{6,}$/;
+
+            if (!nameRegex.test(name)) {
+                alert("Enter a valid full name (at least 3 letters).");
+                return false;
+            }
+            if (!emailRegex.test(email)) {
+                alert("Enter a valid email address.");
+                return false;
+            }
+            if (!mobileRegex.test(mobile)) {
+                alert("Enter a valid 10-digit mobile number.");
+                return false;
+            }
+            if (!passwordRegex.test(password)) {
+                alert("Password must be at least 6 characters, with at least one uppercase, one lowercase, one number, and one special character.");
+                return false;
+            }
+            if (password !== confirmPassword) {
+                alert("Passwords do not match.");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Register</h1>
+    </header>
+
+    <div class="auth-container">
+        <form onsubmit="return validateRegistration(event)">
+            <label>Full Name:</label>
+            <input type="text" id="fullname" required>
+
+            <label>Email:</label>
+            <input type="email" id="email" required>
+
+            <label>Mobile No:</label>
+            <input type="text" id="mobile" required>
+
+            <label>Password:</label>
+            <input type="password" id="password" required>
+
+            <label>Confirm Password:</label>
+            <input type="password" id="confirmPassword" required>
+
+            <input type="submit" value="Register" class="btn">
+        </form>
+        <a href="Home.html" class="back-btn">Back to Home</a>
+    </div>
+    <footer>
+        <p>&copy; 2025 Online Bookstore</p>
+    </footer>
+</body>
+</html>

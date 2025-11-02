@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>People XML Search</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      width: 420px;
+      margin-top: 60px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    input[type="text"] {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    input[type="text"]:focus {
+      border-color: #4A57D0;
+      box-shadow: 0 0 6px rgba(74, 87, 208, 0.3);
+      outline: none;
+    }
+
+    button {
+      background: #4A57D0;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      margin-top: 10px;
+      transition: 0.3s;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    button:hover {
+      background: #2c389f;
+    }
+
+    #result {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #4A57D0;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    .hint {
+      font-size: 0.9rem;
+      color: #777;
+      text-align: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>People XML Search</h2>
+    <form id="searchForm" onsubmit="return searchPeople(event)">
+      <input type="text" id="field" name="field" placeholder="Enter field (name, mobile, age, place)">
+      <input type="text" id="value" name="value" placeholder="Enter value to search">
+      <button type="submit">Search</button>
+    </form>
+    <div class="hint">Example: Field → <b>name</b>, Value → <b>yaswanth</b></div>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    async function searchPeople(event) {
+      event.preventDefault(); // Stop form from reloading page
+
+      const field = document.getElementById("field").value.trim();
+      const value = document.getElementById("value").value.trim();
+      const resultDiv = document.getElementById("result");
+
+      if (field === "" || value === "") {
+        alert("Please enter both Field and Value!");
+        return;
+      }
+
+      const validFields = ["name", "mobile", "age", "place"];
+      if (!validFields.includes(field.toLowerCase())) {
+        alert("Invalid field! Use: name, mobile, age, or place");
+        return;
+      }
+
+      resultDiv.innerHTML = "<p style='color:#555;'>Searching...</p>";
+
+      try {
+        const response = await fetch(`XMLSearchServlet?field=${field}&value=${value}`);
+        const html = await response.text();
+
+        // Extract only the <table> from servlet response
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = html;
+        const table = tempDiv.querySelector("table");
+        
+        if (table) {
+          resultDiv.innerHTML = "";
+          resultDiv.appendChild(table);
+        } else {
+          resultDiv.innerHTML = "<p style='color:red;'>No record found.</p>";
+        }
+      } catch (error) {
+        resultDiv.innerHTML = "<p style='color:red;'>Error fetching data.</p>";
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>

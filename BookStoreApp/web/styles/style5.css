@@ -1,0 +1,149 @@
+/* Base Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #EAEDED;
+    color: #111;
+}
+
+/* Header */
+header {
+    background-color: #131921;
+    padding: 1rem;
+    color: white;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+nav {
+    margin-top: 0.5rem;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #f08804;
+}
+
+/* Forms & Boxes */
+form, .content-box, .table-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 0.7rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Buttons */
+a.button-link, .btn, input[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #f0c14b;
+    color: #111;
+    border: 1px solid #a88734;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+a.button-link:hover, .btn:hover, input[type="submit"]:hover {
+    background-color: #ddb347;
+}
+
+/* Back Button */
+a.back-btn {
+    display: inline-block;
+    margin: 1rem auto;
+    background-color: #f0c14b;
+    color: #111;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    border: 1px solid #a88734;
+}
+
+a.back-btn:hover {
+    background-color: #ddb347;
+}
+
+/* Footer */
+footer {
+    background-color: #131921;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+/* Catalog and Books */
+.book-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.book-card {
+    background-color: white;
+    border-radius: 8px;
+    width: 250px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 1rem;
+}
+
+.book-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.book-card h3 {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+}
+
+/* Cart Layout */
+.cart-item {
+    display: flex;
+    gap: 1.5rem;
+    background-color: white;
+    padding: 1.5rem;
+    margin: 2rem auto;
+    width: 80%;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.cart-item img {
+    width: 150px;
+    border-radius: 8px;
+}
+
+.cart-details {
+    flex: 1;
+}

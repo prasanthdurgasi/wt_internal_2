@@ -1,0 +1,90 @@
+/* Body */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #EAEDED;
+}
+
+/* Top Header */
+.amazon-header {
+    background-color: #131921;
+    color: white;
+}
+
+.brand-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* Search Bar */
+.amazon-search {
+    flex-grow: 1;
+    max-width: 500px;
+    margin: 0 20px;
+}
+
+.amazon-search input {
+    border: none;
+    padding: 8px;
+    font-size: 0.9rem;
+}
+
+.amazon-search button {
+    background-color: #febd69;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cart */
+.cart-link img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Navigation Bar */
+.sub-nav {
+    background-color: #232f3e;
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem 0;
+}
+
+.sub-nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 0.9rem;
+    padding: 5px 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sub-nav a:hover {
+    background-color: #37475a;
+    color: #f08804;
+    border-radius: 4px;
+}
+
+/* Carousel */
+.carousel-item img {
+    height: 500px;
+    object-fit: cover;
+    width: 100%;
+}
+
+main.container-fluid {
+    padding: 0;
+    margin: 0;
+}
+
+/* Footer */
+footer {
+    margin-top: 2rem;
+    background-color: #131921;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>State and City Selector</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    select {
+      width: 200px;
+      padding: 8px;
+      margin: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Select State and City</h2>
+
+    <label for="state">State:</label><br>
+    <select id="state" onchange="updateCities()">
+      <option value="">-- Select State --</option>
+      <option value="AP">AP</option>
+      <option value="TN">TN</option>
+      <option value="KN">KN</option>
+    </select><br><br>
+
+    <label for="city">City:</label><br>
+    <select id="city" onchange="showSelection()">
+      <option value="">-- Select City --</option>
+    </select>
+  </div>
+
+  <script>
+    const stateCities = {
+      "AP": ["Visakhapatnam", "Vijayawada", "Kurnool"],
+      "TN": ["Chennai", "Salem", "Madurai"],
+      "KN": ["Bangalore", "Bellary", "Mysore"]
+    };
+
+    function updateCities() {
+      const stateSelect = document.getElementById("state");
+      const citySelect = document.getElementById("city");
+      const selectedState = stateSelect.value;
+
+      citySelect.innerHTML = '<option value="">-- Select City --</option>';
+
+      if (stateCities[selectedState]) {
+        stateCities[selectedState].forEach(city => {
+          const option = document.createElement("option");
+          option.value = city;
+          option.text = city;
+          citySelect.appendChild(option);
+        });
+      }
+    }
+
+    function showSelection() {
+      const state = document.getElementById("state").value;
+      const city = document.getElementById("city").value;
+
+      if (state && city) {
+        alert(`You selected:\nState: ${state}\nCity: ${city}`);
+      }
+    }
+  </script>
+
+</body>
+</html>

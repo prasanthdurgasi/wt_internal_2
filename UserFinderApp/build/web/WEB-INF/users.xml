@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Users>
+  <User>
+    <Id>1</Id>
+    <Name>Dasari Ravikrishna</Name>
+    <Email>tejar5310@gmail.com</Email>
+    <Phone>9347297837</Phone>
+  </User>
+  <User>
+    <Id>2</Id>
+    <Name>Vivek Majji</Name>
+    <Email>majjivivek8@gmail.com</Email>
+    <Phone>8008027143</Phone>
+  </User>
+  <User>
+    <Id>3</Id>
+    <Name>Rahul Dharmendra</Name>
+    <Email>rahuldharmendrachebolu@gmail.com</Email>
+    <Phone>9182196011</Phone>
+  </User>
+  <User>
+    <Id>4</Id>
+    <Name>Abdul Khadar</Name>
+    <Email>abdulkhadarsajid@gmail.com</Email>
+    <Phone>6304034022</Phone>
+  </User>
+  <User>
+    <Id>5</Id>
+    <Name>Ajay Sri Ram</Name>
+    <Email>ajaysrirampotnuru@gmail.com</Email>
+    <Phone>8520812184</Phone>
+  </User><User>
+    <Id>6</Id>
+    <Name>jaswanth</Name>
+    <Email>jassujaswanth@gmail.com</Email>
+    <Phone>8179932769</Phone>
+  </User>
+  <User>
+    <Id>7</Id>
+    <Name>Prasanth Durgasi</Name>
+    <Email>durgasiprasanth@gmail.com</Email>
+    <Phone>8688835716</Phone>
+  </User>
+  <User>
+    <Id>8</Id>
+    <Name>Banka Yeswanth</Name>
+    <Email>yeswanthbanka@gmail.com</Email>
+    <Phone>8008066384</Phone>
+  </User>
+  <User>
+    <Id>9</Id>
+    <Name>Balla Yeswanth</Name>
+    <Email>ballayeswanth@gmail.com</Email>
+    <Phone>7032096316</Phone>
+  </User>
+  <User>
+    <Id>10</Id>
+    <Name>Lokesh Vajjala</Name>
+    <Email>vajjalalokesh@gmail.com</Email>
+    <Phone>7330732699</Phone>
+  </User>
+</Users>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Phone Dialer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      text-align: center;
+    }
+
+    input[type="text"] {
+      width: 300px;
+      font-size: 20px;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+
+    .valid {
+      color: green;
+    }
+
+    .invalid {
+      color: red;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 80px);
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Phone Dialer</h2>
+
+  <input type="text" id="display" readonly class="invalid">
+
+  <div class="buttons">
+    <button onclick="press('1')">1</button>
+    <button onclick="press('2')">2</button>
+    <button onclick="press('3')">3</button>
+    <button onclick="press('4')">4</button>
+    <button onclick="press('5')">5</button>
+    <button onclick="press('6')">6</button>
+    <button onclick="press('7')">7</button>
+    <button onclick="press('8')">8</button>
+    <button onclick="press('9')">9</button>
+    <button onclick="press('0')">0</button>
+    <button onclick="clearDisplay()">Clear</button>
+  </div>
+
+  <script>
+    let number = "";
+
+    function press(digit) {
+      number += digit;
+
+      // Replace starting '00' with '+'
+      if (number.startsWith("00")) {
+        number = '+' + number.slice(2);
+      }
+
+      document.getElementById("display").value = number;
+      validateNumber();
+    }
+
+    function clearDisplay() {
+      number = "";
+      const display = document.getElementById("display");
+      display.value = "";
+      display.className = "invalid";
+    }
+
+    function validateNumber() {
+      const display = document.getElementById("display");
+
+      // Regular expression for valid numbers
+      // +91 or +1 or +44 followed by 10 digits
+      const validPattern = /^\+(91|1|44)\d{10}$/;
+
+      if (validPattern.test(number)) {
+        display.className = "valid";
+      } else {
+        display.className = "invalid";
+      }
+    }
+  </script>
+
+</body>
+</html>
